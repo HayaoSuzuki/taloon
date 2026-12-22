@@ -4,6 +4,14 @@ title: Formal models and generated behavioral tests
 description: Use Lean oracles, property tests, fuzzing, and typed Rust boundaries without conflating their guarantees.
 status: accepted
 sources:
+- id: quint-tools
+  resource: ../../../formal/quint/package.json
+  working_tree: modified
+  sha256: c779e2db0d20592609903d9f00943861cca67842986a632219b609772cfb94fd
+- id: quint-apalache
+  resource: ../../../formal/quint/install-apalache.sh
+  working_tree: untracked
+  sha256: 43926aa8ce09331b15a866fc695073b0a784bf72a2b2f4a344a0d8a61a7a101d
 - id: quint-release-promotion
   resource: ../../../formal/quint/release_promotion.qnt
   working_tree: untracked
@@ -852,7 +860,16 @@ in a small exhaustive test. Reconsider trace replay if a future model has
 history-dependent observations or models a real multi-step API.
 [^quint-correspondence]
 
-See the [reproduction procedure](../../../formal/quint/README.md).
+The [reproduction procedure](../../../formal/quint/README.md) and CI use
+the same Apalache installer. Quint 0.35.0 requests a streaming extractor
+from `tar` 7, which has outstanding npm audit findings. The scoped override
+selects `tar` 8, whose extractor requires an explicit input. A warm cache
+hides that incompatibility. Check the archive digest and extract it with
+system tar before running TLC on a fresh machine. Revisit both workarounds
+when Quint supports a patched extractor.[^quint-tools][^quint-apalache]
+
+[^quint-tools]: [Quint dependency and override](../../../formal/quint/package.json).
+[^quint-apalache]: [Apalache installation and archive digest](../../../formal/quint/install-apalache.sh).
 
 [^quint-model]: [Quint model and negative control](../../../formal/quint/aggregation.qnt).
 [^quint-correspondence]: [Rust correspondence and proptest](../../../crates/taloon-decisions/tests/aggregate.rs).

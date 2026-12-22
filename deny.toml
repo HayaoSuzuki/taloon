@@ -45,12 +45,12 @@ allow = ["MPL-2.0"]
 # Reviewed TLS implementation and certificate-data declarations; exact versions only.
 [[licenses.exceptions]]
 name = "aws-lc-rs"
-version = "=1.19.0"
+version = "=1.20.0"
 allow = ["ISC"]
 
 [[licenses.exceptions]]
 name = "aws-lc-sys"
-version = "=0.47.0"
+version = "=0.48.0"
 allow = ["ISC", "BSD-3-Clause"]
 
 [[licenses.exceptions]]

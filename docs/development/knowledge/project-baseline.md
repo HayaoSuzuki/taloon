@@ -6,6 +6,10 @@ status: verified
 verified_by: Codex implementation agent
 verified_at: "2026-11-01"
 sources:
+- id: renovate
+  resource: ../../../renovate.json
+  working_tree: modified
+  sha256: e582d944c7a21bf95fb9094e1e6e0e0f51677f897acd238731e3de4b3f248082
 - id: decision-kernel
   resource: ../../../crates/taloon-decisions/Cargo.toml
   revision: a7c3f93bdcea1cb9f7721c9db3d600ca666c5ac9
@@ -138,14 +142,16 @@ records upgrades, validation and the coordinated Creusot environment migration.
 
 ### Automated update proposals
 
-[Renovate configuration](../../../renovate.json) follows hoimin's configuration
-at `242ed683577179e641b80c82f2b2a0cd40c9bb61`. Use recommended presets, a
-seven-day release age for production dependencies and three days for Rust/Python
-development dependencies and GitHub Actions. Group production and development
-updates separately; require age checks strictly. Cargo and PEP 621 use
-`update-lockfile` with lockfile maintenance enabled. Exclude test fixtures and
-documentation from dependency extraction. Updates remain subject to normal PR
-review and required CI; automerge is not enabled by this configuration.
+The Renovate configuration was adapted from hoimin at
+`242ed683577179e641b80c82f2b2a0cd40c9bb61`. It uses the recommended presets
+and requires a minimum release age of three days for all updates, including
+production dependencies and GitHub Actions.
+One global minimum keeps the waiting period consistent across groups. Keep
+age checks strict and group production and development updates separately.[^renovate]
+Cargo and PEP 621 use `update-lockfile` with lockfile maintenance enabled.
+Exclude test fixtures and documentation from dependency extraction.
+Updates remain subject to normal PR review and required CI.
+This configuration leaves automerge disabled.
 
 Keep the Python CI lanes at 3.14 and 3.15, within the declared support range;
 changing supported minor versions requires a coordinated support change. The
@@ -164,3 +170,5 @@ The repository configuration does not install or grant access to the Renovate
 GitHub App; the app must separately have access to this repository. Dependabot
 security alerts/updates retain their existing ownership in the
 [GitHub protection decision](github-protection.md).
+
+[^renovate]: [Renovate dependency update policy](../../../renovate.json).

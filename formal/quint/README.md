@@ -1,11 +1,14 @@
 # Behavioral models
 
-Quint 0.33.1 translates these finite models to TLA+ for TLC. Use Java 21.
-Quint downloads its backend on first use and starts a local translation
-server. Install the locked Node dependencies and run from the repository root:
+Quint 0.35.0 translates these finite models to TLA+ for TLC. Use Node.js 26 and Java 21.
+Run the [Apalache installer](install-apalache.sh) before the first TLC
+check. It checks the archive's
+SHA-256 before extracting Apalache 0.62.4 with system tar. Later runs reuse
+the installation under `QUINT_HOME` (default `~/.quint`). Run from the repository root:
 
 ```sh
 npm ci --prefix formal/quint --ignore-scripts --no-audit --no-fund
+bash formal/quint/install-apalache.sh
 quint=./formal/quint/node_modules/.bin/quint
 "$quint" verify formal/quint/aggregation.qnt --backend=tlc --main Aggregation --invariants Precedence
 "$quint" verify formal/quint/observation.qnt --backend=tlc --main Observation --invariants ObservationContract
