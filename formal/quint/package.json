@@ -1,7 +1,15 @@
 {
   "name": "taloon-quint-verification",
   "private": true,
-  "dependencies": {
-    "@informalsystems/quint": "0.33.1"
+  "devDependencies": {
+    "@informalsystems/quint": "0.35.0"
+  },
+  "overrides": {
+    "@informalsystems/quint": {
+      "tar": "8.1.10"
+    }
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
